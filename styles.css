@@ -1,0 +1,112 @@
+:root {
+  --indigo-purple: #4B0082;
+  --sunset-orange: #FF4500;
+  --soft-beige: #F5F5DC;
+  --deep-slate: #2F4F4F;
+  --dark-charcoal: #333333;
+  --soft-white: #F5F5F5;
+  --forest-green: #228B22;
+  --teal: #008080;
+}
+
+.theme-light {
+  --background: var(--soft-beige);
+  --text: var(--dark-charcoal);
+  --card-bg: #FFFFFF;
+  --shadow: rgba(0, 0, 0, 0.15);
+  --header-footer-bg: var(--teal);
+}
+
+.theme-dark {
+  --background: var(--deep-slate);
+  --text: var(--soft-white);
+  --card-bg: #3A4C4C;
+  --shadow: rgba(0, 0, 0, 0.35);
+  --header-footer-bg: var(--indigo-purple);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--background);
+  color: var(--text);
+  margin: 0;
+}
+
+.header, .footer {
+  background: var(--header-footer-bg);
+}
+
+.header h1, .footer h3, .footer p, .footer a, .theme-select, .language-select, .hamburger i {
+  color: var(--soft-white);
+}
+
+.font-lora {
+  font-family: 'Lora', serif;
+}
+
+.card {
+  background: var(--card-bg);
+  box-shadow: 0 4px 8px var(--shadow);
+  border: 2px solid var(--forest-green);
+  border-radius: 8px;
+}
+
+.button {
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  border: 2px solid var(--forest-green);
+}
+
+.button:hover {
+  background-color: var(--sunset-orange);
+}
+
+.nav-link {
+  color: var(--soft-white);
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--sunset-orange);
+}
+
+.progress-bar {
+  height: 1rem;
+  border-radius: 8px;
+  background-color: var(--card-bg);
+  overflow: hidden;
+  border: 2px solid var(--forest-green);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: var(--indigo-purple);
+  transition: width 1s ease-in-out;
+}
+
+@media (max-width: 768px) {
+  .nav {
+    display: none;
+  }
+  .nav.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--header-footer-bg);
+    padding: 1rem;
+  }
+  .nav-link {
+    padding: 0.5rem 0;
+  }
+}
+
+.container {
+  max-width: 1280px;
+}

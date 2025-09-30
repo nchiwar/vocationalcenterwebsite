@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vocational Center - Programs</title>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.22.9/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/dist/umd/i18next.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-i18next@14.1.2/dist/umd/react-i18next.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Lora:wght@400&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const { useTranslation, initReactI18next } = window.ReactI18next;
+
+// i18next Initialization
+i18next.use(initReactI18next).init({
+  resources: {
+    en: { translation: {
+      "programs": "Our Programs",
+      "search_placeholder": "Search programs...",
+      "filter_all": "All",
+      "filter_catering": "Catering",
+      "filter_tailoring": "Tailoring",
+      "filter_computer": "Computer Skills",
+      "filter_repair": "Phone/Laptop Repair",
+      "catering_title": "Catering",
+      "catering_desc": "Master culinary arts with hands-on cooking and baking courses.",
+      "catering_duration": "Duration: 6 months",
+      "catering_schedule": "Schedule: Mon-Fri, 9 AM - 12 PM",
+      "tailoring_title": "Tailoring",
+      "tailoring_desc": "Learn to design and craft professional garments.",
+      "tailoring_duration": "Duration: 4 months",
+      "tailoring_schedule": "Schedule: Tue-Thu, 1 PM - 4 PM",
+      "computer_title": "Computer Skills",
+      "computer_desc": "Gain expertise in software and IT fundamentals.",
+      "computer_duration": "Duration: 3 months",
+      "computer_schedule": "Schedule: Mon-Wed, 2 PM - 5 PM",
+      "repair_title": "Phone/Laptop Repair",
+      "repair_desc": "Become skilled in device diagnostics and repair.",
+      "repair_duration": "Duration: 5 months",
+      "repair_schedule": "Schedule: Fri-Sat, 10 AM - 3 PM",
+      "enroll_now": "Enroll Now",
+      "image_unavailable": "Image Unavailable"
+    }},
+    es: { translation: {
+      "programs": "Nuestros Programas",
+      "search_placeholder": "Buscar programas...",
+      "filter_all": "Todos",
+      "filter_catering": "Cocina",
+      "filter_tailoring": "Sastrería",
+      "filter_computer": "Habilidades Informáticas",
+      "filter_repair": "Reparación de Teléfonos/Portátiles",
+      "catering_title": "Cocina",
+      "catering_desc": "Domina las artes culinarias con cursos prácticos de cocina y repostería.",
+      "catering_duration": "Duración: 6 meses",
+      "catering_schedule": "Horario: Lunes-Viernes, 9 AM - 12 PM",
+      "tailoring_title": "Sastrería",
+      "tailoring_desc": "Aprende a diseñar y confeccionar prendas profesionales.",
+      "tailoring_duration": "Duración: 4 meses",
+      "tailoring_schedule": "Horario: Martes-Jueves, 1 PM - 4 PM",
+      "computer_title": "Habilidades Informáticas",
+      "computer_desc": "Adquiere experiencia en fundamentos de software y TI.",
+      "computer_duration": "Duración: 3 meses",
+      "computer_schedule": "Horario: Lunes-Miércoles, 2 PM - 5 PM",
+      "repair_title": "Reparación de Teléfonos/Portátiles",
+      "repair_desc": "Desarrolla habilidades en diagnóstico y reparación de dispositivos.",
+      "repair_duration": "Duración: 5 meses",
+      "repair_schedule": "Horario: Viernes-Sábado, 10 AM - 3 PM",
+      "enroll_now": "Inscribirse Ahora",
+      "image_unavailable": "Imagen No Disponible"
+    }}
+  },
+  lng: "en",
+  fallbackLng: "en",
+  interpolation: { escapeValue: false }
+});
+
+// Error Boundary
+const ErrorBoundary = ({ children }) => {
+  const [hasError, setHasError] = useState(false);
+  const { t } = useTranslation();
+
+  useEffect(() => {
+    const errorHandler = (error) => {
+      console.error('ErrorBoundary caught:', error);
+      setHasError(true);
+    };
+    window.addEventListener('error', errorHandler);
+    return () => window.removeEventListener('error', errorHandler);
+  }, []);
+
+  if (hasError) {
+    return <div className="text-center p-6 text-red-600">{t('image_unavailable')}</div>;
+  }
+  return children;
+};
+
+// Header Component
+const Header = ({ toggleTheme, currentTheme }) => {
+  const { t, i18n } = useTranslation();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+  const changeLanguage = (lng) => {
+    i18n.changeLanguage(lng);
+    gtag('event', 'change_language', { event_category: 'Language', event_label: lng });
+  };
+
+  return (
+    <header className="header sticky top-0 w-full z-50">
+      <div className="container mx-auto px-6 flex justify-between items-center py-3">
+        <h1 className="text-2xl font-bold text-pale-silver">Vocational Center</h1>
+        <nav className={`nav ${isMenuOpen ? 'open' : ''} flex gap-2 items-center`}>
+          <a href="index.html" className="nav-link">Home</a>
+          <a href="programs.html" className="nav-link">Programs</a>
+          <a href="enrollment.html" className="nav-link">Enrollment</a>
+          <a href="success-stories.html" className="nav-link">Success Stories</a>
+          <a href="contact.html" className="nav-link">Contact</a>
+        </nav>
+        <div className="flex items-center gap-3">
+          <select className="theme-select bg-header-footer-bg text-pale-silver rounded px-2 py-1" onChange={(e) => toggleTheme(e.target.value)} value={currentTheme} aria-label="Theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+          <select className="language-select bg-header-footer-bg text-pale-silver rounded px-2 py-1" onChange={(e) => changeLanguage(e.target.value)} defaultValue="en" aria-label="Language">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+          </select>
+        </div>
+        <button className="hamburger md:hidden ml-3" onClick={toggleMenu} aria-label="Toggle menu">
+          <i className={isMenuOpen ? "fas fa-times text-pale-silver" : "fas fa-bars text-pale-silver"}></i>
+        </button>
+      </div>
+    </header>
+  );
+};
+
+// Footer Component
+const Footer = () => {
+  return (
+    <footer className="footer text-pale-silver z-50">
+      <div className="container mx-auto px-6 py-2 text-center">
+        <h3 className="text-2xl font-bold text-pale-silver">Vocational Center</h3>
+        <p className="text-sm mt-2 text-pale-silver font-lora">Vocational Center &copy; 2025</p>
+        <div className="flex justify-center gap-4 mt-2">
+          <a href="https://twitter.com" target="_blank" className="text-pale-silver hover:text-sunset-orange"><i className="fab fa-twitter"></i></a>
+          <a href="https://instagram.com" target="_blank" className="text-pale-silver hover:text-sunset-orange"><i className="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+// Programs Component
+const Programs = () => {
+  const { t } = useTranslation();
+  const [search, setSearch] = useState('');
+  const [filter, setFilter] = useState('all');
+
+  const courses = [
+    { id: 1, type: 'catering', title: t('catering_title'), desc: t('catering_desc'), duration: t('catering_duration'), schedule: t('catering_schedule'), progress: 80 },
+    { id: 2, type: 'tailoring', title: t('tailoring_title'), desc: t('tailoring_desc'), duration: t('tailoring_duration'), schedule: t('tailoring_schedule'), progress: 75 },
+    { id: 3, type: 'computer', title: t('computer_title'), desc: t('computer_desc'), duration: t('computer_duration'), schedule: t('computer_schedule'), progress: 90 },
+    { id: 4, type: 'repair', title: t('repair_title'), desc: t('repair_desc'), duration: t('repair_duration'), schedule: t('repair_schedule'), progress: 85 }
+  ];
+
+  const filteredCourses = courses.filter(course =>
+    (filter === 'all' || course.type === filter) &&
+    (course.title.toLowerCase().includes(search.toLowerCase()) || course.desc.toLowerCase().includes(search.toLowerCase()))
+  );
+
+  return (
+    <main className="pt-10">
+      <section className="section bg-soft-beige">
+        <div className="container mx-auto px-6">
+          <h2 className="text-3xl font-bold text-indigo-purple mb-4">{t('programs')}</h2>
+          <div className="mb-6">
+            <input
+              type="text"
+              placeholder={t('search_placeholder')}
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                gtag('event', 'search_programs', { event_category: 'Search', event_label: e.target.value });
+              }}
+              className="w-full md:w-1/3 p-2 rounded border border-forest-green text-dark-charcoal dark:text-pale-silver mb-6"
+            />
+            <div className="flex gap-4 flex-wrap">
+              <button
+                onClick={() => setFilter('all')}
+                className={`button ${filter === 'all' ? 'bg-indigo-purple' : 'bg-gray-200'} text-pale-silver hover-zoom`}
+              >
+                {t('filter_all')}
+              </button>
+              <button
+                onClick={() => setFilter('catering')}
+                className={`button ${filter === 'catering' ? 'bg-indigo-purple' : 'bg-gray-200'} text-pale-silver hover-zoom`}
+              >
+                {t('filter_catering')}
+              </button>
+              <button
+                onClick={() => setFilter('tailoring')}
+                className={`button ${filter === 'tailoring' ? 'bg-indigo-purple' : 'bg-gray-200'} text-pale-silver hover-zoom`}
+              >
+                {t('filter_tailoring')}
+              </button>
+              <button
+                onClick={() => setFilter('computer')}
+                className={`button ${filter === 'computer' ? 'bg-indigo-purple' : 'bg-gray-200'} text-pale-silver hover-zoom`}
+              >
+                {t('filter_computer')}
+              </button>
+              <button
+                onClick={() => setFilter('repair')}
+                className={`button ${filter === 'repair' ? 'bg-indigo-purple' : 'bg-gray-200'} text-pale-silver hover-zoom`}
+              >
+                {t('filter_repair')}
+              </button>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {filteredCourses.map((course) => (
+              <div key={course.id} className="card bg-white shadow-lg rounded-lg p-4">
+                <img
+                  src={`https://via.placeholder.com/300x200?text=${course.title}`}
+                  alt={course.title}
+                  className="w-full h-32 object-cover rounded-lg mb-4"
+                  onError={(e) => (e.target.outerHTML = '<p className="text-center text-dark-charcoal">' + t('image_unavailable') + '</p>')}
+                />
+                <h3 className="text-xl font-bold text-indigo-purple mb-2">{course.title}</h3>
+                <p className="text-dark-charcoal mb-2">{course.desc}</p>
+                <p className="text-dark-charcoal mb-2">{course.duration}</p>
+                <p className="text-dark-charcoal mb-4">{course.schedule}</p>
+                <div className="progress-bar mb-6">
+                  <div
+                    className="progress-bar-fill"
+                    style={{ width: `${course.progress}%` }}
+                  />
+                </div>
+                <a href="enrollment.html" className="button bg-sunset-orange text-pale-silver hover-zoom mt-6" onClick={() => gtag('event', 'enroll_click', { event_category: 'Button', event_label: `Programs ${course.title}` })}>{t('enroll_now')}</a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+};
+
+// Main App Component
+const App = () => {
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem('theme');
+    return savedTheme || 'light';
+  });
+
+  useEffect(() => {
+    const applyTheme = () => {
+      document.documentElement.classList.remove('theme-light', 'theme-dark');
+      document.documentElement.classList.add(`theme-${theme}`);
+      localStorage.setItem('theme', theme);
+    };
+
+    applyTheme();
+
+    const handleStorageChange = (e) => {
+      if (e.key === 'theme' && e.newValue && e.newValue !== theme) {
+        setTheme(e.newValue);
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
+  }, [theme]);
+
+  const toggleTheme = (newTheme) => {
+    setTheme(newTheme);
+    gtag('event', 'theme_change', { event_category: 'Theme', event_label: newTheme });
+  };
+
+  return (
+    <ErrorBoundary>
+      <div className={`theme-${theme}`}>
+        <Header toggleTheme={toggleTheme} currentTheme={theme} />
+        <Programs />
+        <Footer />
+      </div>
+    </ErrorBoundary>
+  );
+};
+
+// Render the App
+ReactDOM.render(<App />, document.getElementById('root'));
+
+// Register Service Worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/service-worker.js')
+      .then(registration => console.log('Service Worker registered:', registration))
+      .catch(error => console.error('Service Worker registration failed:', error));
+  });
+}
+</script>
+</body>
+</html>

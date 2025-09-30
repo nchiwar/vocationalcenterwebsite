@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vocational Center - Home</title>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.22.9/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/dist/umd/i18next.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-i18next@14.1.2/dist/umd/react-i18next.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Lora:wght@400&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const { useTranslation, initReactI18next } = window.ReactI18next;
+
+// i18next Initialization
+i18next.use(initReactI18next).init({
+  resources: {
+    en: { translation: {
+      "welcome": "Welcome to Vocational Center",
+      "welcome_message": "Empower your future with hands-on training in catering, tailoring, computer skills, and phone/laptop repair. Join our vibrant community and start your journey today!",
+      "programs": "Our Programs",
+      "catering": "Catering: Master culinary arts with hands-on cooking and baking courses.",
+      "tailoring": "Tailoring: Learn to design and craft professional garments.",
+      "computer_skills": "Computer Skills: Gain expertise in software and IT fundamentals.",
+      "phone_repair": "Phone/Laptop Repair: Become skilled in device diagnostics and repair.",
+      "enroll_now": "Enroll Now",
+      "view_programs": "View Programs",
+      "image_unavailable": "Image Unavailable"
+    }},
+    es: { translation: {
+      "welcome": "Bienvenido al Centro Vocacional",
+      "welcome_message": "Potencia tu futuro con formación práctica en cocina, sastrería, habilidades informáticas y reparación de teléfonos/portátiles. ¡Únete a nuestra vibrante comunidad y comienza tu viaje hoy!",
+      "programs": "Nuestros Programas",
+      "catering": "Cocina: Domina las artes culinarias con cursos prácticos de cocina y repostería.",
+      "tailoring": "Sastrería: Aprende a diseñar y confeccionar prendas profesionales.",
+      "computer_skills": "Habilidades Informáticas: Adquiere experiencia en fundamentos de software y TI.",
+      "phone_repair": "Reparación de Teléfonos/Portátiles: Desarrolla habilidades en diagnóstico y reparación de dispositivos.",
+      "enroll_now": "Inscribirse Ahora",
+      "view_programs": "Ver Programas",
+      "image_unavailable": "Imagen No Disponible"
+    }}
+  },
+  lng: "en",
+  fallbackLng: "en",
+  interpolation: { escapeValue: false }
+});
+
+// Error Boundary
+const ErrorBoundary = ({ children }) => {
+  const [hasError, setHasError] = useState(false);
+  const { t } = useTranslation();
+
+  useEffect(() => {
+    const errorHandler = (error) => {
+      console.error('ErrorBoundary caught:', error);
+      setHasError(true);
+    };
+    window.addEventListener('error', errorHandler);
+    return () => window.removeEventListener('error', errorHandler);
+  }, []);
+
+  if (hasError) {
+    return <div className="text-center p-6 text-red-600">{t('image_unavailable')}</div>;
+  }
+  return children;
+};
+
+// Header Component
+const Header = ({ toggleTheme, currentTheme }) => {
+  const { t, i18n } = useTranslation();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+  const changeLanguage = (lng) => {
+    i18n.changeLanguage(lng);
+    gtag('event', 'change_language', { event_category: 'Language', event_label: lng });
+  };
+
+  return (
+    <header className="header sticky top-0 w-full z-50">
+      <div className="container mx-auto px-6 flex justify-between items-center py-3">
+        <h1 className="text-2xl font-bold text-pale-silver">Vocational Center</h1>
+        <nav className={`nav ${isMenuOpen ? 'open' : ''} flex gap-2 items-center`}>
+          <a href="index.html" className="nav-link">Home</a>
+          <a href="programs.html" className="nav-link">Programs</a>
+          <a href="enrollment.html" className="nav-link">Enrollment</a>
+          <a href="success-stories.html" className="nav-link">Success Stories</a>
+          <a href="contact.html" className="nav-link">Contact</a>
+        </nav>
+        <div className="flex items-center gap-3">
+          <select className="theme-select bg-header-footer-bg text-pale-silver rounded px-2 py-1" onChange={(e) => toggleTheme(e.target.value)} value={currentTheme} aria-label="Theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+          <select className="language-select bg-header-footer-bg text-pale-silver rounded px-2 py-1" onChange={(e) => changeLanguage(e.target.value)} defaultValue="en" aria-label="Language">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+          </select>
+        </div>
+        <button className="hamburger md:hidden ml-3" onClick={toggleMenu} aria-label="Toggle menu">
+          <i className={isMenuOpen ? "fas fa-times text-pale-silver" : "fas fa-bars text-pale-silver"}></i>
+        </button>
+      </div>
+    </header>
+  );
+};
+
+// Footer Component
+const Footer = () => {
+  return (
+    <footer className="footer text-pale-silver z-50">
+      <div className="container mx-auto px-6 py-2 text-center">
+        <h3 className="text-2xl font-bold text-pale-silver">Vocational Center</h3>
+        <p className="text-sm mt-2 text-pale-silver font-lora">Vocational Center &copy; 2025</p>
+        <div className="flex justify-center gap-4 mt-2">
+          <a href="https://twitter.com" target="_blank" className="text-pale-silver hover:text-sunset-orange"><i className="fab fa-twitter"></i></a>
+          <a href="https://instagram.com" target="_blank" className="text-pale-silver hover:text-sunset-orange"><i className="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+// Homepage Component
+const Homepage = () => {
+  const { t } = useTranslation();
+
+  return (
+    <main className="pt-10">
+      <section className="section bg-soft-beige">
+        <div className="container mx-auto px-6 text-center">
+          <h2 className="text-3xl font-bold text-indigo-purple mb-4">{t('welcome')}</h2>
+          <p className="text-dark-charcoal mb-6">{t('welcome_message')}</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <div className="card bg-white shadow-lg rounded-lg p-4">
+              <img
+                src="https://via.placeholder.com/300x200"
+                alt="Catering"
+                className="w-full h-32 object-cover rounded-lg mb-4"
+                onError={(e) => (e.target.outerHTML = '<p className="text-center text-dark-charcoal">' + t('image_unavailable') + '</p>')}
+              />
+              <h3 className="text-xl font-bold text-indigo-purple mb-2">{t('catering')}</h3>
+              <p className="text-dark-charcoal">{t('catering')}</p>
+            </div>
+            <div className="card bg-white shadow-lg rounded-lg p-4">
+              <img
+                src="https://via.placeholder.com/300x200"
+                alt="Tailoring"
+                className="w-full h-32 object-cover rounded-lg mb-4"
+                onError={(e) => (e.target.outerHTML = '<p className="text-center text-dark-charcoal">' + t('image_unavailable') + '</p>')}
+              />
+              <h3 className="text-xl font-bold text-indigo-purple mb-2">{t('tailoring')}</h3>
+              <p className="text-dark-charcoal">{t('tailoring')}</p>
+            </div>
+            <div className="card bg-white shadow-lg rounded-lg p-4">
+              <img
+                src="https://via.placeholder.com/300x200"
+                alt="Computer Skills"
+                className="w-full h-32 object-cover rounded-lg mb-4"
+                onError={(e) => (e.target.outerHTML = '<p className="text-center text-dark-charcoal">' + t('image_unavailable') + '</p>')}
+              />
+              <h3 className="text-xl font-bold text-indigo-purple mb-2">{t('computer_skills')}</h3>
+              <p className="text-dark-charcoal">{t('computer_skills')}</p>
+            </div>
+            <div className="card bg-white shadow-lg rounded-lg p-4">
+              <img
+                src="https://via.placeholder.com/300x200"
+                alt="Phone/Laptop Repair"
+                className="w-full h-32 object-cover rounded-lg mb-4"
+                onError={(e) => (e.target.outerHTML = '<p className="text-center text-dark-charcoal">' + t('image_unavailable') + '</p>')}
+              />
+              <h3 className="text-xl font-bold text-indigo-purple mb-2">{t('phone_repair')}</h3>
+              <p className="text-dark-charcoal">{t('phone_repair')}</p>
+            </div>
+          </div>
+          <div className="flex justify-center gap-4 mt-6">
+            <a href="enrollment.html" className="button bg-sunset-orange text-pale-silver hover-zoom" onClick={() => gtag('event', 'enroll_click', { event_category: 'Button', event_label: 'Homepage Enroll' })}>{t('enroll_now')}</a>
+            <a href="programs.html" className="button bg-indigo-purple text-pale-silver hover-zoom" onClick={() => gtag('event', 'view_programs_click', { event_category: 'Button', event_label: 'Homepage Programs' })}>{t('view_programs')}</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+};
+
+// Main App Component
+const App = () => {
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem('theme');
+    return savedTheme || 'light';
+  });
+
+  useEffect(() => {
+    const applyTheme = () => {
+      document.documentElement.classList.remove('theme-light', 'theme-dark');
+      document.documentElement.classList.add(`theme-${theme}`);
+      localStorage.setItem('theme', theme);
+    };
+
+    applyTheme();
+
+    const handleStorageChange = (e) => {
+      if (e.key === 'theme' && e.newValue && e.newValue !== theme) {
+        setTheme(e.newValue);
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
+  }, [theme]);
+
+  const toggleTheme = (newTheme) => {
+    setTheme(newTheme);
+    gtag('event', 'theme_change', { event_category: 'Theme', event_label: newTheme });
+  };
+
+  return (
+    <ErrorBoundary>
+      <div className={`theme-${theme}`}>
+        <Header toggleTheme={toggleTheme} currentTheme={theme} />
+        <Homepage />
+        <Footer />
+      </div>
+    </ErrorBoundary>
+  );
+};
+
+// Render the App
+ReactDOM.render(<App />, document.getElementById('root'));
+
+// Register Service Worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/service-worker.js')
+      .then(registration => console.log('Service Worker registered:', registration))
+      .catch(error => console.error('Service Worker registration failed:', error));
+  });
+}
+</script>
+</body>
+</html>

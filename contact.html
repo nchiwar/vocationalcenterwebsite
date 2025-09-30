@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vocational Center - Contact</title>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.22.9/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/dist/umd/i18next.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-i18next@14.1.2/dist/umd/react-i18next.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Nunito:wght@400&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const { useTranslation, initReactI18next } = window.ReactI18next;
+
+// i18next Initialization
+i18next.use(initReactI18next).init({
+  resources: {
+    en: { translation: {
+      "contact": "Contact Us",
+      "address": "123 Skill Street, Learning City, 12345",
+      "email": "info@vocationalcenter.com",
+      "phone": "+1 (555) 123-4567",
+      "name": "Name",
+      "email_field": "Email",
+      "message": "Message",
+      "submit": "Submit",
+      "success": "Thank you! Your message has been sent.",
+      "error_name": "Name is required",
+      "error_email": "Valid email is required",
+      "error_message": "Message is required",
+      "image_unavailable": "Image Unavailable"
+    }},
+    es: { translation: {
+      "contact": "Contáctanos",
+      "address": "Calle de Habilidades 123, Ciudad del Aprendizaje, 12345",
+      "email": "info@centrovocacional.com",
+      "phone": "+1 (555) 123-4567",
+      "name": "Nombre",
+      "email_field": "Correo Electrónico",
+      "message": "Mensaje",
+      "submit": "Enviar",
+      "success": "¡Gracias! Su mensaje ha sido enviado.",
+      "error_name": "El nombre es obligatorio",
+      "error_email": "Se requiere un correo electrónico válido",
+      "error_message": "El mensaje es obligatorio",
+      "image_unavailable": "Imagen No Disponible"
+    }}
+  },
+  lng: "en",
+  fallbackLng: "en",
+  interpolation: { escapeValue: false }
+});
+
+// Error Boundary
+const ErrorBoundary = ({ children }) => {
+  const [hasError, setHasError] = useState(false);
+  const { t } = useTranslation();
+
+  useEffect(() => {
+    const errorHandler = (error) => {
+      console.error('ErrorBoundary caught:', error);
+      setHasError(true);
+    };
+    window.addEventListener('error', errorHandler);
+    return () => window.removeEventListener('error', errorHandler);
+  }, []);
+
+  if (hasError) {
+    return <div className="text-center p-6 text-red-600">{t('image_unavailable')}</div>;
+  }
+  return children;
+};
+
+// Header Component
+const Header = ({ toggleTheme, currentTheme }) => {
+  const { t, i18n } = useTranslation();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+  const changeLanguage = (lng) => {
+    i18n.changeLanguage(lng);
+    gtag('event', 'change_language', { event_category: 'Language', event_label: lng });
+  };
+
+  return (
+    <header className="header sticky top-0 w-full bg-ocean-blue z-50">
+      <div className="container mx-auto px-6 flex justify-between items-center py-3">
+        <h1 className="text-2xl font-bold text-light-gray">Vocational Center</h1>
+        <nav className={`nav ${isMenuOpen ? 'open' : ''} flex gap-2 items-center`}>
+          <a href="index.html" className="nav-link">Home</a>
+          <a href="programs.html" className="nav-link">Programs</a>
+          <a href="enrollment.html" className="nav-link">Enrollment</a>
+          <a href="success-stories.html" className="nav-link">Success Stories</a>
+          <a href="contact.html" className="nav-link">Contact</a>
+        </nav>
+        <div className="flex items-center gap-3">
+          <select className="theme-select bg-ocean-blue text-light-gray rounded px-2 py-1" onChange={(e) => toggleTheme(e.target.value)} value={currentTheme} aria-label="Theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+          <select className="language-select bg-ocean-blue text-light-gray rounded px-2 py-1" onChange={(e) => changeLanguage(e.target.value)} defaultValue="en" aria-label="Language">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+          </select>
+        </div>
+        <button className="hamburger md:hidden ml-3" onClick={toggleMenu} aria-label="Toggle menu">
+          <i className={isMenuOpen ? "fas fa-times text-light-gray" : "fas fa-bars text-light-gray"}></i>
+        </button>
+      </div>
+    </header>
+  );
+};
+
+// Footer Component
+const Footer = () => {
+  return (
+    <footer className="footer bg-ocean-blue text-light-gray z-50">
+      <div className="container mx-auto px-6 py-2 text-center">
+        <h3 className="text-2xl font-bold text-light-gray">Vocational Center</h3>
+        <p className="text-sm mt-2 text-light-gray font-nunito">Vocational Center &copy; 2025</p>
+        <div className="flex justify-center gap-4 mt-2">
+          <a href="https://twitter.com" target="_blank" className="text-light-gray hover:text-coral-pink"><i className="fab fa-twitter"></i></a>
+          <a href="https://instagram.com" target="_blank" className="text-light-gray hover:text-coral-pink"><i className="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+// Contact Component
+const Contact = () => {
+  const { t } = useTranslation();
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [errors, setErrors] = useState({});
+  const [submitted, setSubmitted] = useState(false);
+
+  const validate = () => {
+    const newErrors = {};
+    if (!formData.name.trim()) newErrors.name = t('error_name');
+    if (!formData.email.includes('@') || !formData.email.trim()) newErrors.email = t('error_email');
+    if (!formData.message.trim()) newErrors.message = t('error_message');
+    return newErrors;
+  };
+
+  const handleSubmit = () => {
+    const newErrors = validate();
+    if (Object.keys(newErrors).length === 0) {
+      setSubmitted(true);
+      gtag('event', 'form_submit', { event_category: 'Form', event_label: 'Contact Form' });
+    } else {
+      setErrors(newErrors);
+    }
+  };
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setErrors({ ...errors, [e.target.name]: '' });
+  };
+
+  return (
+    <main className="pt-10">
+      <section className="section bg-ivory-cream">
+        <div className="container mx-auto px-6">
+          <h2 className="text-3xl font-bold text-ocean-blue mb-4 animate-fade-in">{t('contact')}</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div className="card bg-white shadow-lg rounded-lg p-4 animate-fade-in">
+              <h3 className="text-xl font-bold text-ocean-blue mb-2">Contact Information</h3>
+              <p className="text-charcoal-gray mb-2"><strong>{t('address')}:</strong> {t('address')}</p>
+              <p className="text-charcoal-gray mb-2"><strong>{t('email')}:</strong> <a href={`mailto:${t('email')}`} className="text-ocean-blue hover:text-coral-pink">{t('email')}</a></p>
+              <p className="text-charcoal-gray mb-4"><strong>{t('phone')}:</strong> <a href={`tel:${t('phone')}`} className="text-ocean-blue hover:text-coral-pink">{t('phone')}</a></p>
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.086763414614!2d-122.419415684681!3d37.774929779759!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzfCsDQ2JzI5LjciTiAxMjLCsDI1JzA5LjkiVw!5e0!3m2!1sen!2sus!4v1631234567890"
+                width="100%"
+                height="300"
+                style={{ border: 0 }}
+                allowFullScreen=""
+                loading="lazy"
+                title="Vocational Center Location"
+              ></iframe>
+            </div>
+            <div className="card bg-white shadow-lg rounded-lg p-6 animate-fade-in">
+              <h3 className="text-xl font-bold text-ocean-blue mb-2">Send Us a Message</h3>
+              {submitted ? (
+                <p className="text-charcoal-gray mb-6">{t('success')}</p>
+              ) : (
+                <div>
+                  <div className="mb-4">
+                    <label className="block text-charcoal-gray mb-2" htmlFor="name">{t('name')}</label>
+                    <input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      className="w-full p-2 rounded border border-olive-green text-charcoal-gray dark:text-light-gray"
+                      aria-label={t('name')}
+                    />
+                    {errors.name && <p className="text-red-600 text-sm">{errors.name}</p>}
+                  </div>
+                  <div className="mb-4">
+                    <label className="block text-charcoal-gray mb-2" htmlFor="email">{t('email_field')}</label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      className="w-full p-2 rounded border border-olive-green text-charcoal-gray dark:text-light-gray"
+                      aria-label={t('email_field')}
+                    />
+                    {errors.email && <p className="text-red-600 text-sm">{errors.email}</p>}
+                  </div>
+                  <div className="mb-4">
+                    <label className="block text-charcoal-gray mb-2" htmlFor="message">{t('message')}</label>
+                    <textarea
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      className="w-full p-2 rounded border border-olive-green text-charcoal-gray dark:text-light-gray"
+                      aria-label={t('message')}
+                    />
+                    {errors.message && <p className="text-red-600 text-sm">{errors.message}</p>}
+                  </div>
+                  <button
+                    onClick={handleSubmit}
+                    className="button bg-coral-pink text-light-gray hover-zoom"
+                  >
+                    {t('submit')}
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+};
+
+// Main App Component
+const App = () => {
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem('theme');
+    return savedTheme || 'light';
+  });
+
+  useEffect(() => {
+    const applyTheme = () => {
+      document.documentElement.classList.remove('theme-light', 'theme-dark');
+      document.documentElement.classList.add(`theme-${theme}`);
+      localStorage.setItem('theme', theme);
+    };
+
+    applyTheme();
+
+    const handleStorageChange = (e) => {
+      if (e.key === 'theme' && e.newValue && e.newValue !== theme) {
+        setTheme(e.newValue);
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
+  }, [theme]);
+
+  const toggleTheme = (newTheme) => {
+    setTheme(newTheme);
+    gtag('event', 'theme_change', { event_category: 'Theme', event_label: newTheme });
+  };
+
+  return (
+    <ErrorBoundary>
+      <div className={`theme-${theme}`}>
+        <Header toggleTheme={toggleTheme} currentTheme={theme} />
+        <Contact />
+        <Footer />
+      </div>
+    </ErrorBoundary>
+  );
+};
+
+// Render the App
+ReactDOM.render(<App />, document.getElementById('root'));
+
+// Register Service Worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/service-worker.js')
+      .then(registration => console.log('Service Worker registered:', registration))
+      .catch(error => console.error('Service Worker registration failed:', error));
+  });
+}
+</script>
+</body>
+</html>
